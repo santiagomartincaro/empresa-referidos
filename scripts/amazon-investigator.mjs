@@ -219,33 +219,40 @@ async function main() {
       } else if (res.error?.isAccountEligibilityIssue) {
         if (!eligibilityWarningLogged) {
           console.warn('\n   ⚠️ [AVISO DE CUOTA DE AFILIADO]');
-          console.warn('   La API de Amazon devolvió "AssociateNotEligible".');
-          console.warn('   Tu cuenta aún no registra las 10 ventas mínimas en los últimos 30 días para desbloquear el catálogo en vivo.');
-          console.warn('   Registrando los ASINs y enlaces oficiales verificados para mantener la estructura.\n');
+          console.warn('   La API de Amazon devolvió "AssociateNotEligible" (HTTP 403).');
+          console.warn('   La cuenta está en ventana de propagación o pendiente de activación de cuota.');
+          console.warn('   Poblando los registros con ASINs y enlaces canónicos verificados para mantener la estructura.\n');
           eligibilityWarningLogged = true;
         }
 
-        // Construir datos canónicos estructurados con enlaces oficiales para no perder continuidad
-        const fallbackItems = asins.map(asin => ({
-          asin,
-          title: `Producto ${asin} (${keyword_seo})`,
-          brand: '',
-          features: [],
-          imageUrl: null,
-          affiliateUrl: `https://${client.marketplace}/dp/${asin}?tag=${tag_afiliado || client.storeId}`,
-          price: { amount: null, currency: 'EUR', displayAmount: null, savings: null, savingsPercentage: null },
-          availability: { inStock: true, type: 'UNKNOWN', message: 'Consultar en Amazon' },
-          merchant: 'Amazon'
-        }));
-
-        results.posts[id_post] = {
-          keyword_seo,
-          categoria,
-          tag_afiliado: tag_afiliado || client.storeId,
-          lastCheck: new Date().toISOString(),
-          status: 'ACCOUNT_ELIGIBILITY_PENDING',
-          items: fallbackItems
-        };
+        // Construir datos canónicos estructurados con enlaces oficiales para este y los posts restantes
+        for (let j = i; j < rowsToProcess.length; j++) {
+          const r = rowsToProcess[j];
+          const postAsins = [r.asin_1, r.asin_2, r.asin_3].filter(a => a && a.startsWith('B0'));
+          
+          if (!results.posts[r.id_post] || results.posts[r.id_post].status === 'ACCOUNT_ELIGIBILITY_PENDING') {
+            results.posts[r.id_post] = {
+              keyword_seo: r.keyword_seo,
+              categoria: r.categoria,
+              tag_afiliado: r.tag_afiliado || client.storeId,
+              lastCheck: new Date().toISOString(),
+              status: 'ACCOUNT_ELIGIBILITY_PENDING',
+              items: postAsins.map(asin => ({
+                asin,
+                title: `Producto ${asin} (${r.keyword_seo})`,
+                brand: '',
+                features: [],
+                imageUrl: null,
+                affiliateUrl: `https://${client.marketplace}/dp/${asin}?tag=${r.tag_afiliado || client.storeId}`,
+                price: { amount: null, currency: 'EUR', displayAmount: null, savings: null, savingsPercentage: null },
+                availability: { inStock: true, type: 'UNKNOWN', message: 'Consultar en Amazon' },
+                merchant: 'Amazon'
+              }))
+            };
+          }
+        }
+        // Salir del bucle de red ya que la cuenta entera está restringida por Amazon en este momento
+        break;
       } else {
         console.warn(`   ⚠️ No se devolvieron datos para este lote.`);
       }

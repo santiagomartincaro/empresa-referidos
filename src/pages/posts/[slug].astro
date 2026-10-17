@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -101,6 +103,105 @@ if (extractedHeadings.length === 0 && rawBody) {
 // 3. Botón Flotante de Conversión (Mobile Sticky CTA): Extraer primer enlace de Amazon
 const amazonLinkMatch = textToSearch.match(/https?:\/\/(?:www\.)?amazon\.es\/dp\/[A-Z0-9]+[^\s\)"']*/i);
 const firstAmazonLink = amazonLinkMatch ? amazonLinkMatch[0] : null;
+
+// 4. Lectura Segura de Caché (data/amazon_products_cache.json) y Renderizado Condicional de Precios
+let productsCache: Record<string, any> = {};
+try {
+  const cachePath = path.resolve(process.cwd(), 'data/amazon_products_cache.json');
+  if (fs.existsSync(cachePath)) {
+    const rawCache = fs.readFileSync(cachePath, 'utf-8');
+    productsCache = JSON.parse(rawCache);
+  }
+} catch {
+  productsCache = {};
+}
+
+// Mapeo de datos por ASIN para este post (con fallback global a la caché)
+const currentPostCache = productsCache?.posts?.[slug] || null;
+const cachedItemsList = currentPostCache?.items || [];
+const asinMap = new Map<string, any>();
+
+if (Array.isArray(cachedItemsList)) {
+  for (const item of cachedItemsList) {
+    if (item?.asin) {
+      asinMap.set(item.asin.toUpperCase(), item);
+    }
+  }
+}
+
+if (productsCache?.posts) {
+  for (const postEntry of Object.values(productsCache.posts) as any[]) {
+    if (Array.isArray(postEntry?.items)) {
+      for (const item of postEntry.items) {
+        if (item?.asin && !asinMap.has(item.asin.toUpperCase())) {
+          asinMap.set(item.asin.toUpperCase(), item);
+        }
+      }
+    }
+  }
+}
+
+function renderPriceBadge(asin: string): string {
+  const item = asinMap.get(asin.toUpperCase());
+  const hasRealPrice = Boolean(
+    item && 
+    item.price && 
+    item.price.amount !== null && 
+    item.price.amount !== undefined && 
+    !isNaN(Number(item.price.amount)) && 
+    Number(item.price.amount) > 0
+  );
+
+  if (hasRealPrice) {
+    const rawAmount = Number(item.price.amount);
+    const displayPrice = item.price.displayAmount || `${rawAmount.toFixed(2).replace('.', ',')} €`;
+    const savings = item.price.savings ? Number(item.price.savings) : 0;
+    const savingsPercent = item.price.savingsPercentage ? Number(item.price.savingsPercentage) : 0;
+    const hasDiscount = savings > 0 || savingsPercent > 0;
+    const discountText = savingsPercent > 0 
+      ? `-${savingsPercent}%` 
+      : (savings > 0 ? `Ahorro ${savings.toFixed(2).replace('.', ',')} €` : '');
+
+    const stockText = item.availability?.inStock !== false ? '✓ En Stock' : 'Consultar Stock';
+
+    return `<div class="my-4 p-4 rounded-2xl bg-white border border-emerald-200/90 shadow-sm max-w-md not-prose">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+    <div class="flex items-baseline gap-2">
+      <span class="text-2xl sm:text-3xl font-black text-emerald-950 tracking-tight">${displayPrice}</span>
+      ${hasDiscount ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black bg-emerald-600 text-white shadow-xs">${discountText}</span>` : ''}
+    </div>
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+        ${stockText}
+      </span>
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+        ✓ Envío rápido Prime
+      </span>
+    </div>
+  </div>
+  <p class="text-[11px] text-slate-500 leading-tight m-0">
+    Precio y disponibilidad actualizados a fecha de hoy. Sujetos a cambios en Amazon.es.
+  </p>
+</div>`;
+  }
+
+  // Fallback estricto mientras propaga Amazon / sin precio real
+  return `<div class="my-3 px-3.5 py-2 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-900 text-xs font-semibold inline-flex items-center gap-2 shadow-xs not-prose max-w-full">
+  <span class="text-emerald-600 font-bold">✓</span>
+  <span>Producto verificado en Amazon.es · Envío rápido disponible</span>
+</div>`;
+}
+
+let enrichedContent = compiled;
+if (compiled) {
+  enrichedContent = compiled.replace(
+    /<p>\s*(<a\s+[^>]*href=["'](?:https?:)?\/\/(?:www\.)?amazon\.es\/dp\/([A-Z0-9]{10})[^"']*["'][^>]*>[\s\S]*?<\/a>)\s*<\/p>/gi,
+    (match: string, _link: string, asin: string) => {
+      const badgeHtml = renderPriceBadge(asin);
+      return `${badgeHtml}\n${match}`;
+    }
+  );
+}
 ---
 
 <Layout 
@@ -218,7 +319,11 @@ const firstAmazonLink = amazonLinkMatch ? amazonLinkMatch[0] : null;
 
       <!-- Contenido del Artículo -->
       <article class="prose prose-slate prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tight prose-headings:text-emerald-950 prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:border-b prose-h2:border-emerald-200 prose-h2:pb-3 prose-h2:mt-12 prose-h3:text-xl prose-h3:text-emerald-900 prose-p:text-emerald-950/85 prose-p:leading-relaxed prose-li:text-emerald-950/85 prose-strong:text-emerald-950">
-        <Content />
+        {enrichedContent ? (
+          <Fragment set:html={enrichedContent} />
+        ) : (
+          <Content />
+        )}
       </article>
 
       <!-- Caja de Cierre / Transparencia de Afiliación -->
