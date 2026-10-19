@@ -11,7 +11,7 @@ slug: "sierras-circulares-bateria"
 
 Cortar tableros de contrachapado, cortar vigas de madera a medida o sanear tarima flotante en una obra sin cables molestos por el suelo aporta una agilidad incomparable. Las **mejores sierras circulares a bateria portatiles** de 18V ofrecen la misma velocidad de corte que las antiguas herramientas con cable gracias a baterías de litio de alta descarga.
 
-Hemos evaluado la profundidad máxima de corte a 90° y a 45° para biselar cantos, la precisión de las guías láser y carriles guía de aluminio, la efectividad del freno eléctrico que detiene el disco en una fracción de segundo al soltar el gatillo, y la expulsión de virutas conectada a un aspirador.
+Hemos evaluado la profundidad máxima de corte a 90° y a 45° para biselar cantos, la precisión de las guías láser y carriles guía de aluminio, la efectividad del freno eléctrico que detiene el disco en una fracción de segundo al soltar el gatillo, y la expulsión de virutas conectada a un aspirador. Tras realizar los cortes a medida, dejar las superficies libres de asperezas y listas para el lasur requiere pasar [lijadoras orbitales para madera](/posts/lijadoras-orbitales-madera) con aspiración eficiente.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-Si ya dispones de herramientas de la familia Power X-Change de Einhell, la **Einhell TE-CS 18/150** es la mejor opción por precio y ligereza. Si buscas un kit completo con 2 baterías, cargador, maletín y guía láser al precio más accesible para empezar de cero, la **TEENO 4000 RPM** es imbatible en equipamiento. Para carpinteros, instaladores y profesionales que exigen cortes perfectos de 57 mm sobre carril guía, la **Bosch PRO GKS 18V-57 G** es la herramienta definitiva.
+Si ya dispones de herramientas de la familia Power X-Change de Einhell, la **Einhell TE-CS 18/150** es la mejor opción por precio y ligereza. Si buscas un kit completo con 2 baterías, cargador, maletín y guía láser al precio más accesible para empezar de cero, la **TEENO 4000 RPM** es imbatible en equipamiento. Para carpinteros, instaladores y profesionales que exigen cortes perfectos de 57 mm sobre carril guía, la **Bosch PRO GKS 18V-57 G** es la herramienta definitiva. Para llevar a cabo trabajos de montaje en parcelas sin electricidad, cargar las baterías mediante [estaciones de energía portátiles](/posts/estaciones-energia-portatiles) asegura jornadas completas de rendimiento.

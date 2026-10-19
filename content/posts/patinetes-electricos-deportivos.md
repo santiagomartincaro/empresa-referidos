@@ -11,7 +11,7 @@ slug: "patinetes-electricos-deportivos"
 
 Cuando las cuestas pronunciadas y las distancias largas forman parte de tu ruta habitual, los modelos urbanos estándar de 250W se quedan cortos. Los **mejores patinetes electricos para adultos potentes** entregan motores con picos superiores a los 1000W y sistemas de amortiguación reforzados.
 
-Hemos probado estos tres patinetes deportivos sobre pavimentos irregulares, rampas con pendiente superior al 20% y condiciones de lluvia, midiendo la rigidez de su mástil de dirección, la disipación térmica de sus controladoras y la potencia de frenada con doble disco.
+Hemos probado estos tres patinetes deportivos sobre pavimentos irregulares, rampas con pendiente superior al 20% y condiciones de lluvia, midiendo la rigidez de su mástil de dirección, la disipación térmica de sus controladoras y la potencia de frenada con doble disco. Para registrar tus rutas con GPS, controlar el consumo de batería y medir tu esfuerzo en trayectos urbanos, apoyarte en [relojes deportivos para triatlón](/posts/relojes-deportivos-triatlon) resulta muy práctico.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-Para quienes buscan desplazamientos rápidos con gran empuje en pendientes diarias, el modelo **E-Scooter 1200W** es el más equilibrado en calidad y prestaciones. Si necesitas la máxima autonomía para no depender del enchufe en toda la semana, el modelo **1600W Gran Autonomía** responde a la perfección. Para amantes de la conducción deportiva con la suspensión más suave sobre adoquines, el **KuKirin G2** es una auténtica maravilla de ingeniería.
+Para quienes buscan desplazamientos rápidos con gran empuje en pendientes diarias, el modelo **E-Scooter 1200W** es el más equilibrado en calidad y prestaciones. Si necesitas la máxima autonomía para no depender del enchufe en toda la semana, el modelo **1600W Gran Autonomía** responde a la perfección. Para amantes de la conducción deportiva con la suspensión más suave sobre adoquines, el **KuKirin G2** es una auténtica maravilla de ingeniería. Por otro lado, para tonificar el tren inferior y mantener la estabilidad corporal al pilotar sobre asfalto bacheado, entrenar con [pesas rusas ajustables](/posts/pesas-rusas-ajustables) aporta grandes beneficios.

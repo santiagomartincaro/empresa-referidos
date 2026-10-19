@@ -11,7 +11,7 @@ slug: "lijadoras-orbitales-madera"
 
 Restaurar un mueble antiguo, decapar una puerta de madera maciza o alisar juntas de placas de yeso a mano requiere un esfuerzo agotador y deja marcas irregulares. Las **mejores lijadoras orbitales para madera aspiracion** combinan un movimiento excéntrico rotorbital que no deja marcas circulares con turbinas de aspiración que atrapan el polvo antes de que vuele por la habitación.
 
-Hemos evaluado la potencia de desbaste sobre maderas tratadas con barnices duros, la eficacia del sistema de aspiración hacia la caja de filtro ciclónico, el nivel de vibración transmitido a la mano y el agarre del plato de velcro con lijas estándar de 125 mm.
+Hemos evaluado la potencia de desbaste sobre maderas tratadas con barnices duros, la eficacia del sistema de aspiración hacia la caja de filtro ciclónico, el nivel de vibración transmitido a la mano y el agarre del plato de velcro con lijas estándar de 125 mm. Antes de acometer el lijado de acabado sobre tableros o vigas, el corte limpio y recto de la madera se efectúa con [sierras circulares a batería](/posts/sierras-circulares-bateria) con disco especializado.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-Si vas a alisar paredes, quitar gotelé o preparar techos de pladur en una reforma, la **STANLEY FATMAX telescópica** te ahorrará semanas de trabajo manual en altura. Para trabajos de carpintería, restauración de muebles y pulido donde buscas precisión y maniobrabilidad, la **DongCheng 380W** ofrece una relación calidad-precio magnífica. Si quieres la lijadora más potente de taller con 450W y 6 velocidades para abordar cualquier material, la **HYCHIKA 450W** es la herramienta más versátil.
+Si vas a alisar paredes, quitar gotelé o preparar techos de pladur en una reforma, la **STANLEY FATMAX telescópica** te ahorrará semanas de trabajo manual en altura. Para trabajos de carpintería, restauración de muebles y pulido donde buscas precisión y maniobrabilidad, la **DongCheng 380W** ofrece una relación calidad-precio magnífica. Si quieres la lijadora más potente de taller con 450W y 6 velocidades para abordar cualquier material, la **HYCHIKA 450W** es la herramienta más versátil. Para trabajos de unión y taladrado que exijan ángulos estrictos de 90 grados sin margen de error, nada sustituye a los [taladros de columna profesionales](/posts/taladros-columna-profesionales).

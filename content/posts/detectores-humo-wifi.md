@@ -11,7 +11,7 @@ slug: "detectores-humo-wifi"
 
 Un conato de incendio en casa puede propagarse en cuestión de dos minutos, y la inhalación de humo tóxico mientras dormimos es el mayor peligro doméstico. Los **mejores detectores de humo inteligentes wifi** no solo emiten un pitido ensordecedor de 85 decibelios en el hogar, sino que envían una notificación instantánea a tu smartphone estés donde estés.
 
-Hemos evaluado la velocidad de detección de sus cámaras fotoeléctricas ante humos de combustión lenta y rápida, la tasa de falsas alarmas provocadas por vapor de cocina, la autonomía de las baterías de litio selladas y la compatibilidad con plataformas domóticas como Tuya, Smart Life y asistentes de voz.
+Hemos evaluado la velocidad de detección de sus cámaras fotoeléctricas ante humos de combustión lenta y rápida, la tasa de falsas alarmas provocadas por vapor de cocina, la autonomía de las baterías de litio selladas y la compatibilidad con plataformas domóticas como Tuya, Smart Life y asistentes de voz. Controlar los accesos principales a la casa con máxima comodidad y trazabilidad de entradas se resuelve con [cerraduras inteligentes biométricas](/posts/cerraduras-inteligentes-biometricas) con huella dactilar.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-Para un piso estándar que busca la solución más sencilla y autónoma sin preocuparse por cambiar pilas en una década, el **Detector Batería 10 Años WiFi** es la opción más directa y rentable. Para chalets, dúplex o casas de varias plantas, el **Kit X-Sense Interconectado** es sin duda el sistema más seguro, ya que avisa simultáneamente en todas las estancias. Si ya utilizas dispositivos de domótica europea de calidad, el **Brennenstuhl Connect** ofrece una fiabilidad incuestionable.
+Para un piso estándar que busca la solución más sencilla y autónoma sin preocuparse por cambiar pilas en una década, el **Detector Batería 10 Años WiFi** es la opción más directa y rentable. Para chalets, dúplex o casas de varias plantas, el **Kit X-Sense Interconectado** es sin duda el sistema más seguro, ya que avisa simultáneamente en todas las estancias. Si ya utilizas dispositivos de domótica europea de calidad, el **Brennenstuhl Connect** ofrece una fiabilidad incuestionable. Para supervisar accesos y estancias tanto dentro como fuera de la vivienda sin instalaciones complejas, las [cámaras de vigilancia a batería](/posts/camaras-vigilancia-bateria) son una solución inmediata.

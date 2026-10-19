@@ -11,7 +11,7 @@ slug: "telescopios-terrestres-observacion"
 
 Observar el plumaje de un águila imperial a cientos de metros, seguir a un ciervo en la ladera de la montaña o divisar barcos en el horizonte exige aumentos muy superiores a los que ofrecen unos prismáticos de mano. Los **mejores telescopios terrestres para observacion aves y naturaleza** combinan grandes objetivos de 70 a 82 mm con prismas de cristal BaK-4 de alta refracción.
 
-Hemos puesto a prueba la nitidez de imagen en el rango máximo de aumentos (hasta 75x), la aberración cromática en bordes con luz de fondo, la suavidad del anillo de enfoque de precisión micrométrica y el sellado con gas nitrógeno contra el empañamiento interno en mañanas húmedas.
+Hemos puesto a prueba la nitidez de imagen en el rango máximo de aumentos (hasta 75x), la aberración cromática en bordes con luz de fondo, la suavidad del anillo de enfoque de precisión micrométrica y el sellado con gas nitrógeno contra el empañamiento interno en mañanas húmedas. Para dar el salto de la observación de fauna diurna a la contemplación de cráteres lunares y cúmulos estelares, los [telescopios astronómicos para principiantes](/posts/telescopios-astronomicos-principiantes) abren un universo asombroso.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-El **Svbony SV28 25-75x70** es el telescopio terrestre de iniciación más vendido y querido del mercado gracias a su precio accesible, su adaptador de fotos para smartphone y su notable nitidez. Si buscas la mayor captación de luz para observar fauna en bosques sombríos o a última hora del día, el modelo con **objetivo de 82 mm** aporta un extra de brillo soberbio. Para ornitólogos y aficionados exigentes que valoran el contraste óptico y la fiabilidad de una marca europea de prestigio, el **Bresser Corvette 20-60x80 con prisma BaK-4** es la elección de máxima calidad.
+El **Svbony SV28 25-75x70** es el telescopio terrestre de iniciación más vendido y querido del mercado gracias a su precio accesible, su adaptador de fotos para smartphone y su notable nitidez. Si buscas la mayor captación de luz para observar fauna en bosques sombríos o a última hora del día, el modelo con **objetivo de 82 mm** aporta un extra de brillo soberbio. Para ornitólogos y aficionados exigentes que valoran el contraste óptico y la fiabilidad de una marca europea de prestigio, el **Bresser Corvette 20-60x80 con prisma BaK-4** es la elección de máxima calidad. Y si realizas recechos o esperas nocturnas en plena naturaleza, contar con [prismáticos de visión nocturna](/posts/prismaticos-vision-nocturna) te permitirá seguir los movimientos de la fauna en la penumbra.

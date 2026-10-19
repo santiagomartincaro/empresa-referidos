@@ -5,16 +5,41 @@ import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
   const rawPosts = import.meta.glob('../../../content/posts/*.md', { eager: true });
+  const allPosts = Object.values(rawPosts).map((p: any) => {
+    const pSlug = p.frontmatter?.slug || p.file?.split('/')?.pop()?.replace('.md', '');
+    const pRawBody = typeof p.rawContent === 'function' ? p.rawContent() : (p.body || '');
+    const pCompiled = typeof p.compiledContent === 'function' ? p.compiledContent() : '';
+    const pText = pRawBody + ' ' + pCompiled;
+    let coverImage: string | null = null;
+    const imgMatch = pText.match(/https?:\/\/m\.media-amazon\.com\/images\/[^\s\)"']+/i);
+    if (imgMatch) {
+      coverImage = imgMatch[0];
+    } else {
+      const asinMatch = pText.match(/\/dp\/([A-Z0-9]{10})/i);
+      if (asinMatch) {
+        coverImage = `https://m.media-amazon.com/images/P/${asinMatch[1].toUpperCase()}.01._SCLZZZZZZZ_.jpg`;
+      }
+    }
+    return {
+      title: p.frontmatter?.title || '',
+      category: p.frontmatter?.category || 'General',
+      slug: pSlug,
+      url: `/posts/${pSlug}`,
+      coverImage: coverImage || '/hero-fondo.jpeg',
+      pubDate: p.frontmatter?.pubDate,
+    };
+  });
+
   return Object.values(rawPosts).map((post: any) => {
     const slug = post.frontmatter?.slug || post.file?.split('/')?.pop()?.replace('.md', '');
     return {
       params: { slug },
-      props: { post },
+      props: { post, allPosts },
     };
   });
 }
 
-const { post } = Astro.props;
+const { post, allPosts = [] } = Astro.props;
 const { Content, frontmatter } = post;
 const slug = Astro.params.slug || frontmatter.slug;
 
@@ -202,6 +227,19 @@ if (compiled) {
     }
   );
 }
+
+// 5. Comparativas Relacionadas dinámicas (3 artículos de la misma categoría o afines, excluyendo el actual)
+const currentCategory = (frontmatter.category || 'General').trim();
+const otherPosts = allPosts.filter((p: any) => p.slug !== slug);
+const sameCategoryPosts = otherPosts.filter(
+  (p: any) => p.category?.toLowerCase() === currentCategory.toLowerCase()
+);
+
+let relatedPosts = sameCategoryPosts.slice(0, 3);
+if (relatedPosts.length < 3) {
+  const remaining = otherPosts.filter((p: any) => !relatedPosts.some((r: any) => r.slug === p.slug));
+  relatedPosts = [...relatedPosts, ...remaining.slice(0, 3 - relatedPosts.length)];
+}
 ---
 
 <Layout 
@@ -325,6 +363,53 @@ if (compiled) {
           <Content />
         )}
       </article>
+
+      <!-- Comparativas Relacionadas -->
+      {relatedPosts.length > 0 && (
+        <section class="mt-16 pt-10 border-t border-emerald-200/80">
+          <div class="mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 uppercase tracking-wider">
+              <span>✦</span> Guías recomendadas
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-emerald-950 tracking-tight mt-2.5">
+              También te puede interesar analizar
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            {relatedPosts.map((related: any) => (
+              <a 
+                href={related.url} 
+                class="group flex flex-col bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl hover:border-emerald-400 transition-all duration-300 overflow-hidden transform hover:-translate-y-1"
+              >
+                <!-- Foto del producto extraída del Markdown -->
+                <div class="relative w-full h-44 bg-white p-4 flex items-center justify-center overflow-hidden border-b border-emerald-100/70">
+                  <img 
+                    src={related.coverImage} 
+                    alt={related.title} 
+                    class="max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105" 
+                    loading="lazy"
+                  />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 shadow-xs">
+                    {related.category}
+                  </span>
+                </div>
+
+                <!-- Título y enlace con hover en tonos esmeralda -->
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                  <h3 class="font-bold text-sm text-emerald-950 group-hover:text-emerald-700 transition-colors line-clamp-2 leading-snug mb-3">
+                    {related.title}
+                  </h3>
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 group-hover:text-emerald-900 transition-colors pt-2 border-t border-emerald-50">
+                    <span>Ver comparativa</span>
+                    <span class="transition-transform group-hover:translate-x-1">→</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Caja de Cierre / Transparencia de Afiliación -->
       <aside class="mt-16 p-6 sm:p-8 rounded-3xl bg-emerald-100/50 border border-emerald-200 text-emerald-950">

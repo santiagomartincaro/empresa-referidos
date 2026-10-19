@@ -11,7 +11,7 @@ slug: "telescopios-astronomicos-principiantes"
 
 Mirar el firmamento y descubrir por primera vez los cráteres de la Luna, los anillos de Saturno o las lunas galileanas de Júpiter es una experiencia inolvidable. Sin embargo, los **mejores telescopios astronomicos para principiantes** deben huir de monturas endebles que tiemblan con cada brisa y ofrecer ópticas tratadas con recubrimientos antirreflejos de calidad.
 
-Hemos evaluado la luminosidad de sus objetivos de 70 mm de apertura, la estabilidad de los trípodes de aluminio en terrenos irregulares, la suavidad de los mandos de movimiento fino y la utilidad de los adaptadores para smartphone que permiten fotografiar los astros directamente.
+Hemos evaluado la luminosidad de sus objetivos de 70 mm de apertura, la estabilidad de los trípodes de aluminio en terrenos irregulares, la suavidad de los mandos de movimiento fino y la utilidad de los adaptadores para smartphone que permiten fotografiar los astros directamente. Para quienes también disfrutan de la observación diurna de la naturaleza y el digiscoping a larga distancia, los [telescopios terrestres de observación](/posts/telescopios-terrestres-observacion) son el compañero de ruta ideal.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-El refractor **CELTICBIRD 70/500** es la mejor opción para quienes buscan una óptica contrastada y nítida tanto para observar la Luna como para paisajes diurnos. El modelo **Telescopio 70/500mm** ofrece el equilibrio perfecto de facilidad de uso y precio ajustado para iniciarse en familia. Para quienes desean el kit más completo con bolsa de transporte, filtro lunar y soporte para fotos de móvil, el **Kit Astronómico con Mochila** es una compra completísima.
+El refractor **CELTICBIRD 70/500** es la mejor opción para quienes buscan una óptica contrastada y nítida tanto para observar la Luna como para paisajes diurnos. El modelo **Telescopio 70/500mm** ofrece el equilibrio perfecto de facilidad de uso y precio ajustado para iniciarse en familia. Para quienes desean el kit más completo con bolsa de transporte, filtro lunar y soporte para fotos de móvil, el **Kit Astronómico con Mochila** es una compra completísima. Por otra parte, para explorar rutas y descubrir animales en la espesura durante la noche sin alertarlos, los [prismáticos de visión nocturna](/posts/prismaticos-vision-nocturna) proporcionan una visión infrarroja nítida.
