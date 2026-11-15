@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://compramaestra.guias.workers.dev',
+  site: 'https://compramaestra.santiagomartincaro.workers.dev',
   integrations: [
     tailwind({
       applyBaseStyles: false,
