@@ -1,0 +1,11 @@
+{
+  // Sitio estático de Astro: Cloudflare sirve directamente la carpeta dist.
+  // Este archivo evita que Cloudflare ejecute "astro add cloudflare" en cada
+  // build (instala la última versión del adaptador, incompatible con Astro 4).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "compramaestra",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
