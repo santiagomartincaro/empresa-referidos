@@ -20,6 +20,9 @@ const {
 } = Astro.props;
 
 const GA_ID = 'G-TNB5S87DZC';
+// Cloudflare Web Analytics: sin cookies ni datos personales, no necesita consentimiento
+// y cuenta todas las visitas. El token sale de Cloudflare → Web Analytics → Manage site.
+const CF_ANALYTICS_TOKEN = '';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image || '/hero-fondo.jpeg', Astro.site).href;
 ---
@@ -281,5 +284,14 @@ const ogImage = new URL(image || '/hero-fondo.jpeg', Astro.site).href;
         });
       })();
     </script>
+
+    {CF_ANALYTICS_TOKEN && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+      ></script>
+    )}
   </body>
 </html>
