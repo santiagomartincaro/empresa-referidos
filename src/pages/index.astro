@@ -28,7 +28,7 @@ const posts = Object.values(rawPosts).map((post: any) => {
   return {
     ...post.frontmatter,
     slug,
-    url: `/posts/${slug}`,
+    url: `/posts/${slug}/`,
     coverImage,
   };
 }).sort((a, b) => {

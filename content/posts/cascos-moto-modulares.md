@@ -11,7 +11,7 @@ slug: "cascos-moto-modulares"
 
 Viajar en moto disfrutando de la protección integral en carretera abierta y de la comodidad de abrir la mentonera en paradas o en ciudad es la gran ventaja de los cascos abatibles. Los **mejores cascos de moto modulares con pinlock** cuentan con la rigurosa homologación europea ECE 22.06 y la doble homologación P/J para circular legalmente abiertos o cerrados.
 
-Hemos evaluado el aislamiento acústico contra el ruido aerodinámico a 120 km/h en autovía, la facilidad de accionamiento del visor solar retráctil con guantes de invierno, el peso distribuido de la calota y la efectividad de la lámina Pinlock para evitar que la pantalla se empañe con frío y lluvia. Llevar en la maleta de viaje o en el coche [arrancadores de batería para coche](/posts/arrancadores-bateria-coche) ultracompactos evita quedarse tirado ante cualquier imprevisto eléctrico.
+Hemos evaluado el aislamiento acústico contra el ruido aerodinámico a 120 km/h en autovía, la facilidad de accionamiento del visor solar retráctil con guantes de invierno, el peso distribuido de la calota y la efectividad de la lámina Pinlock para evitar que la pantalla se empañe con frío y lluvia. Llevar en la maleta de viaje o en el coche [arrancadores de batería para coche](/posts/arrancadores-bateria-coche/) ultracompactos evita quedarse tirado ante cualquier imprevisto eléctrico.
 
 ## Tabla comparativa de especificaciones
 
@@ -100,4 +100,4 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 
 ## Guía rápida de compra y recomendación por perfil
 
-El **LS2 Advant X Carbon** es la joya de la corona para motoristas de turismo y aventura que buscan el casco modular más ligero, aerodinámico y seguro del mercado. Si buscas la comodidad del giro de 180 grados con una estética moderna en gris nardo a precio muy competitivo, el **NZI Fastback Duo** es una elección acertadísima. Para quienes buscan la máxima seguridad certificada ECE 22.06 cuidando el presupuesto al milímetro, el **MT Helmets Atom 2 SV** es imbatible. Y cuando te traslades en cuatro ruedas para trayectos largos de fin de semana, disfrutar de tus aplicaciones favoritas es muy fácil con [radios de coche con pantalla táctil](/posts/radios-coche-pantalla-tactil).
+El **LS2 Advant X Carbon** es la joya de la corona para motoristas de turismo y aventura que buscan el casco modular más ligero, aerodinámico y seguro del mercado. Si buscas la comodidad del giro de 180 grados con una estética moderna en gris nardo a precio muy competitivo, el **NZI Fastback Duo** es una elección acertadísima. Para quienes buscan la máxima seguridad certificada ECE 22.06 cuidando el presupuesto al milímetro, el **MT Helmets Atom 2 SV** es imbatible. Y cuando te traslades en cuatro ruedas para trayectos largos de fin de semana, disfrutar de tus aplicaciones favoritas es muy fácil con [radios de coche con pantalla táctil](/posts/radios-coche-pantalla-tactil/).

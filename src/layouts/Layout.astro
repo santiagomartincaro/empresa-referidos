@@ -5,9 +5,23 @@ interface Props {
   title: string;
   description?: string;
   schema?: Record<string, any>;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description = 'Análisis técnicos, guías y comparativas de compra honestas y directas.', schema } = Astro.props;
+const {
+  title,
+  description = 'Análisis técnicos, guías y comparativas de compra honestas y directas.',
+  schema,
+  image,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const GA_ID = 'G-TNB5S87DZC';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image || '/hero-fondo.jpeg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -16,17 +30,87 @@ const { title, description = 'Análisis técnicos, guías y comparativas de comp
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="sEIh7kn3CEZraiOWujmvt8YT0IOEQykGasfi4-RXgiY" />
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TNB5S87DZC" is:inline></script>
-    <script is:inline>
+
+    <!-- Google Analytics con consentimiento previo (Consent Mode v2, modo básico):
+         gtag.js solo se descarga si el visitante acepta las cookies analíticas. -->
+    <script is:inline define:vars={{ GA_ID }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-TNB5S87DZC');
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+
+      var CONSENT_KEY = 'cm_consent';
+      var CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000; // se vuelve a preguntar al cabo de 1 año
+
+      window.cmGetConsent = function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+          if (saved && Date.now() - saved.ts < CONSENT_MAX_AGE) return saved.value;
+        } catch (e) {}
+        return null;
+      };
+
+      window.cmLoadAnalytics = function () {
+        if (window.cmAnalyticsLoaded) return;
+        window.cmAnalyticsLoaded = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+      };
+
+      window.cmSetConsent = function (value) {
+        try {
+          localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: value, ts: Date.now() }));
+        } catch (e) {}
+        if (value === 'granted') {
+          window.cmLoadAnalytics();
+        } else if (window.cmAnalyticsLoaded) {
+          // Retirada del consentimiento: se borran las cookies de GA y se recarga sin Analytics
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim();
+            if (name.indexOf('_ga') === 0) {
+              document.cookie = name + '=; Max-Age=0; path=/';
+              document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+            }
+          });
+          location.reload();
+        }
+      };
+
+      if (window.cmGetConsent() === 'granted') window.cmLoadAnalytics();
     </script>
+
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    )}
+
+    <!-- Open Graph / Redes sociales -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="CompraMaestra" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,8 +140,8 @@ const { title, description = 'Análisis técnicos, guías y comparativas de comp
         </a>
         <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-emerald-900">
           <a href="/" class="hover:text-emerald-600 transition-colors font-semibold hidden md:inline-block">Inicio</a>
-          <a href="/sobre-nosotros" class="hover:text-emerald-600 transition-colors font-semibold">Sobre Nosotros</a>
-          <a href="/contacto" class="hover:text-emerald-600 transition-colors font-semibold">Contacto</a>
+          <a href="/sobre-nosotros/" class="hover:text-emerald-600 transition-colors font-semibold">Sobre Nosotros</a>
+          <a href="/contacto/" class="hover:text-emerald-600 transition-colors font-semibold">Contacto</a>
           <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
             Análisis 100% Verificados
@@ -94,13 +178,13 @@ const { title, description = 'Análisis técnicos, guías y comparativas de comp
                 <a href="/" class="hover:text-emerald-400 transition-colors">Inicio</a>
               </li>
               <li>
-                <a href="/sobre-nosotros" class="hover:text-emerald-400 transition-colors">Sobre Nosotros & E-E-A-T</a>
+                <a href="/sobre-nosotros/" class="hover:text-emerald-400 transition-colors">Sobre Nosotros & E-E-A-T</a>
               </li>
               <li>
-                <a href="/contacto" class="hover:text-emerald-400 transition-colors">Contacto y Soporte</a>
+                <a href="/contacto/" class="hover:text-emerald-400 transition-colors">Contacto y Soporte</a>
               </li>
               <li>
-                <a href="/legal" class="hover:text-emerald-400 transition-colors">Aviso Legal y Privacidad</a>
+                <a href="/legal/" class="hover:text-emerald-400 transition-colors">Aviso Legal y Privacidad</a>
               </li>
             </ul>
           </div>
@@ -112,7 +196,7 @@ const { title, description = 'Análisis técnicos, guías y comparativas de comp
                 <span>🛡️</span> Transparencia y Aviso Legal de Afiliación
               </p>
               <p class="text-xs text-slate-400 leading-relaxed">
-                En calidad de Afiliado de Amazon, CompraMaestra obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los enlaces a Amazon disponibles en nuestros análisis incorporan etiquetas de seguimiento que no repercuten ningún coste adicional sobre el precio del producto para el comprador. Nuestras evaluaciones son 100% editoriales y libres de acuerdos con fabricantes. Consulta los detalles en nuestro <a href="/legal" class="text-emerald-400 underline hover:text-emerald-300">aviso legal y política de privacidad</a>.
+                En calidad de Afiliado de Amazon, CompraMaestra obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los enlaces a Amazon disponibles en nuestros análisis incorporan etiquetas de seguimiento que no repercuten ningún coste adicional sobre el precio del producto para el comprador. Nuestras evaluaciones son 100% editoriales y libres de acuerdos con fabricantes. Consulta los detalles en nuestro <a href="/legal/" class="text-emerald-400 underline hover:text-emerald-300">aviso legal y política de privacidad</a>.
               </p>
             </div>
           </div>
@@ -121,14 +205,81 @@ const { title, description = 'Análisis técnicos, guías y comparativas de comp
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} CompraMaestra. Todos los derechos reservados.</p>
           <div class="flex items-center gap-4 text-slate-400">
-            <a href="/sobre-nosotros" class="hover:text-white transition-colors">Sobre Nosotros</a>
+            <a href="/sobre-nosotros/" class="hover:text-white transition-colors">Sobre Nosotros</a>
             <span>·</span>
-            <a href="/contacto" class="hover:text-white transition-colors">Contacto</a>
+            <a href="/contacto/" class="hover:text-white transition-colors">Contacto</a>
             <span>·</span>
-            <a href="/legal" class="hover:text-white transition-colors">Aviso Legal</a>
+            <a href="/legal/" class="hover:text-white transition-colors">Aviso Legal</a>
+            <span>·</span>
+            <button type="button" data-cookie-settings class="hover:text-white transition-colors underline-offset-2 hover:underline">Configurar cookies</button>
           </div>
         </div>
       </div>
     </footer>
+
+    <!-- Banner de consentimiento de cookies (RGPD / LSSI): aceptar y rechazar con el mismo peso -->
+    <div
+      id="cookie-banner"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Consentimiento de cookies"
+      hidden
+      class="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
+    >
+      <div class="max-w-3xl mx-auto bg-white border border-emerald-200 rounded-2xl shadow-2xl p-4 sm:p-5 text-emerald-950">
+        <p class="font-bold text-sm sm:text-base mb-1.5">🍪 Usamos cookies analíticas</p>
+        <p class="text-xs sm:text-sm text-emerald-900/80 leading-relaxed mb-4">
+          Con tu permiso usaremos Google Analytics para saber qué guías son más útiles. Si las rechazas, la web funciona igual.
+          Al hacer clic en un enlace de Amazon, Amazon puede usar sus propias cookies para atribuir la compra.
+          Más información en nuestra <a href="/legal/#cookies" class="underline font-semibold text-emerald-700">política de cookies</a>.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2 sm:justify-end">
+          <button type="button" data-cookie-choice="denied" class="px-5 py-2.5 rounded-xl border-2 border-emerald-700 text-emerald-800 font-bold text-sm hover:bg-emerald-50 transition-colors">
+            Rechazar
+          </button>
+          <button type="button" data-cookie-choice="granted" class="px-5 py-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800 transition-colors">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+        if (window.cmGetConsent() === null) banner.hidden = false;
+
+        document.addEventListener('click', function (e) {
+          var target = e.target instanceof Element ? e.target : null;
+          if (!target) return;
+
+          var choice = target.closest('[data-cookie-choice]');
+          if (choice) {
+            window.cmSetConsent(choice.getAttribute('data-cookie-choice'));
+            banner.hidden = true;
+            return;
+          }
+
+          if (target.closest('[data-cookie-settings]')) {
+            banner.hidden = false;
+            return;
+          }
+
+          // Medición de clics de afiliado: evento "clic_amazon" en Google Analytics
+          var link = target.closest('a[href*="amazon."]');
+          if (link && window.cmAnalyticsLoaded) {
+            var asin = (link.href.match(/\/dp\/([A-Z0-9]{10})/i) || [])[1] || '';
+            window.gtag('event', 'clic_amazon', {
+              asin: asin.toUpperCase(),
+              link_url: link.href,
+              link_text: (link.textContent || '').trim().slice(0, 100),
+              page_path: location.pathname,
+              transport_type: 'beacon',
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
