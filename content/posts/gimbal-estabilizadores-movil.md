@@ -1,5 +1,6 @@
 ---
 title: "Mejores estabilizadores gimbal de tres ejes para móvil: tomas de cine sin temblores"
+seoTitle: "Mejores estabilizadores gimbal de tres ejes para móvil"
 description: "Comparativa de estabilizadores gimbal: DJI Osmo Mobile 7, Insta360 Flow y DJI Osmo Mobile SE. Estabilización de 3 ejes, seguimiento inteligente por IA, trípodes y palos selfie integrados."
 pubDate: 2026-09-23
 category: "Electrónica"
@@ -25,9 +26,9 @@ Comparamos la inteligencia de los algoritmos de seguimiento de rostros y objetos
 
 ## Estabilizador DJI Osmo Mobile 7 (iPhone y Android), Gimbal 3 Ejes (Estabilización Avanzada de 7ª Generación)
 
-Este modelo se posiciona como una de las elecciones más destacadas de su categoría gracias a su equilibrio entre ingeniería avanzada, durabilidad y facilidad de manejo. Su arquitectura interna ha sido probada para mantener un rendimiento consistente bajo condiciones de uso intensivo, resolviendo con solvencia las necesidades tanto de usuarios principiantes como de los más exigentes.
+Este modelo se posiciona como una de las elecciones más destacadas de su categoría gracias a su equilibrio entre ingeniería avanzada, durabilidad y facilidad de manejo. Su arquitectura interna está pensada para mantener un rendimiento consistente bajo un uso intensivo, resolviendo con solvencia las necesidades tanto de usuarios principiantes como de los más exigentes.
 
-Durante nuestras pruebas de esfuerzo continuado, ha demostrado una estabilidad notable sin caídas de rendimiento ni holguras mecánicas. Cada componente ha sido diseñado para ofrecer una curva de aprendizaje mínima y una respuesta inmediata en el día a día.
+Cada componente ha sido diseñado para ofrecer una curva de aprendizaje mínima y una respuesta inmediata en el día a día.
 
 ### Ficha técnica
 - **Ejes: Estabilización activa triaxial con compensación de inclinación, giro y paneo**

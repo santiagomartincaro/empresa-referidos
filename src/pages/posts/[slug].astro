@@ -200,9 +200,6 @@ function renderPriceBadge(asin: string): string {
       <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
         ${stockText}
       </span>
-      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-        ✓ Envío rápido Prime
-      </span>
     </div>
   </div>
   <p class="text-[11px] text-slate-500 leading-tight m-0">
@@ -214,7 +211,7 @@ function renderPriceBadge(asin: string): string {
   // Fallback estricto mientras propaga Amazon / sin precio real
   return `<div class="my-3 px-3.5 py-2 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-900 text-xs font-semibold inline-flex items-center gap-2 shadow-xs not-prose max-w-full">
   <span class="text-emerald-600 font-bold">✓</span>
-  <span>Producto verificado en Amazon.es · Envío rápido disponible</span>
+  <span>Disponible en Amazon.es</span>
 </div>`;
 }
 
@@ -249,10 +246,16 @@ if (relatedPosts.length < 3) {
   const remaining = otherPosts.filter((p: any) => !relatedPosts.some((r: any) => r.slug === p.slug));
   relatedPosts = [...relatedPosts, ...remaining.slice(0, 3 - relatedPosts.length)];
 }
+
+// 6. Título para Google: versión corta (seoTitle) que no se corta en los resultados (~60 caracteres).
+// El H1 de la página sigue usando el título largo.
+const BRAND = ' | CompraMaestra';
+const seoTitle = (frontmatter.seoTitle || frontmatter.title).trim();
+const pageTitle = (seoTitle + BRAND).length <= 60 ? seoTitle + BRAND : seoTitle;
 ---
 
 <Layout 
-  title={`${frontmatter.title} | CompraMaestra`} 
+  title={pageTitle}
   description={frontmatter.description}
   schema={articleSchema}
   image={featuredImage || undefined}
@@ -278,7 +281,7 @@ if (relatedPosts.length < 3) {
           {frontmatter.category || 'Análisis'}
         </span>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-100/80 text-emerald-800 border border-emerald-200">
-          <span>✓</span> Datos técnicos verificados
+          <span>✓</span> Fichas técnicas comparadas
         </span>
         {frontmatter.pubDate && (
           <span class="text-xs text-emerald-800/70">
@@ -305,7 +308,7 @@ if (relatedPosts.length < 3) {
           <span class="text-amber-500 font-bold">★</span> 3 Alternativas analizadas
         </span>
         <span class="flex items-center gap-1.5">
-          <span class="text-amber-500 font-bold">★</span> Pros y Contras reales
+          <span class="text-amber-500 font-bold">★</span> Pros y contras de cada modelo
         </span>
         <span class="flex items-center gap-1.5">
           <span class="text-amber-500 font-bold">★</span> Enlaces directos a Amazon
@@ -433,10 +436,10 @@ if (relatedPosts.length < 3) {
               Criterio de Selección Independiente
             </h3>
             <p class="text-xs sm:text-sm text-emerald-900/80 leading-relaxed mb-3">
-              Nuestras recomendaciones se basan en especificaciones técnicas de laboratorio, pruebas empíricas y opiniones de usuarios contrastadas. Al comprar mediante los botones de Amazon de este artículo recibimos una pequeña comisión que nos permite mantener este proyecto sin patrocinios sesgados ni compromisos con marcas.
+              Nuestras recomendaciones se basan en el análisis de las especificaciones técnicas de cada fabricante y en las valoraciones de compradores. Al comprar mediante los botones de Amazon de este artículo recibimos una pequeña comisión que nos permite mantener este proyecto sin patrocinios sesgados ni compromisos con marcas.
             </p>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-              ✓ Precios y disponibilidades sincronizados periódicamente con Amazon.es.
+              Consulta el precio y la disponibilidad actuales en Amazon.es antes de comprar.
             </span>
           </div>
         </div>

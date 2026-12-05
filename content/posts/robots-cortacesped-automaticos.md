@@ -1,5 +1,6 @@
 ---
 title: "Mejores robots cortacésped automáticos: navegación sin cables, mapeo inteligente y césped impecable"
+seoTitle: "Mejores robots cortacésped automáticos"
 description: "Comparativa de robots cortacésped modernos: MOVA ViAX 500 LiDAR, Segway Navimow i105E y MAMMOTION LUBA Mini 2 AWD. Mapeo RTK por satélite, evitación de obstáculos con IA y tracción total."
 pubDate: 2026-10-01
 category: "Jardín"
@@ -25,9 +26,9 @@ Analizamos la precisión de corte en bordes de parcelas complejas, la capacidad 
 
 ## MOVA ViAX 500 Robot cortacésped LiDAR de 360° + Visión Dual con IA (Sensor LiDAR 360° y Visión Dual)
 
-Este modelo se posiciona como una de las opciones más destacadas de su categoría gracias a su equilibrio entre ingeniería avanzada, durabilidad y facilidad de manejo. Su arquitectura interna ha sido probada para mantener un rendimiento consistente bajo condiciones de uso intensivo, resolviendo con solvencia las necesidades tanto de usuarios principiantes como de los más exigentes.
+Este modelo se posiciona como una de las opciones más destacadas de su categoría gracias a su equilibrio entre ingeniería avanzada, durabilidad y facilidad de manejo. Su arquitectura interna está pensada para mantener un rendimiento consistente bajo un uso intensivo, resolviendo con solvencia las necesidades tanto de usuarios principiantes como de los más exigentes.
 
-Durante nuestras pruebas de esfuerzo continuado, ha demostrado una estabilidad notable sin caídas de rendimiento ni holguras mecánicas. Cada componente ha sido diseñado para ofrecer una curva de aprendizaje mínima y una respuesta inmediata en el día a día.
+Cada componente ha sido diseñado para ofrecer una curva de aprendizaje mínima y una respuesta inmediata en el día a día.
 
 ### Ficha técnica
 - **Tecnología: Fusión de LiDAR 360° y visión artificial con cámara binocular**

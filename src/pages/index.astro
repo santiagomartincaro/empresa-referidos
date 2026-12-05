@@ -51,7 +51,7 @@ const uniqueCategories = Array.from(new Set(posts.map((p) => p.category).filter(
 const categories = ['Todas', ...uniqueCategories];
 ---
 
-<Layout title="CompraMaestra | Guías de Compra & Comparativas Reales">
+<Layout title="CompraMaestra | Guías de compra y comparativas de productos">
   <!-- Hero & Buscador Section con fondo /hero-fondo.jpeg y capa superpuesta oscura -->
   <section class="relative mb-12 sm:mb-16">
     <div class="relative overflow-hidden rounded-3xl bg-[url('/hero-fondo.jpeg')] bg-cover bg-center text-white px-6 py-14 sm:px-12 sm:py-20 shadow-2xl border border-emerald-950/40 text-center">
@@ -66,11 +66,11 @@ const categories = ['Todas', ...uniqueCategories];
         </div>
 
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-5 drop-shadow-md">
-          Comparativas reales basadas en datos de laboratorio.
+          Guías de compra y comparativas para elegir sin errores.
         </h1>
 
         <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-sm font-normal">
-          Analizamos especificaciones verídicas, pros y contras sin adornos publicitarios para que tomes la mejor decisión de compra en Amazon.
+          Comparamos especificaciones técnicas, pros y contras sin adornos publicitarios para que tomes la mejor decisión de compra en Amazon.
         </p>
 
         <!-- Barra de Búsqueda Interactiva -->
@@ -129,7 +129,7 @@ const categories = ['Todas', ...uniqueCategories];
         <h2 class="text-2xl sm:text-3xl font-black text-emerald-950 tracking-tight">
           Análisis y Comparativas Técnicas
         </h2>
-        <p class="text-sm text-emerald-800/80 mt-1">Modelos verificados con tabla de especificaciones y enlace directo.</p>
+        <p class="text-sm text-emerald-800/80 mt-1">Modelos seleccionados con tabla de especificaciones y enlace directo.</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="results-count" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">
@@ -180,7 +180,7 @@ const categories = ['Todas', ...uniqueCategories];
               <div class="flex items-center justify-between text-xs text-emerald-700/70 mb-2.5">
                 <span class="inline-flex items-center gap-1 font-semibold text-emerald-700">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  Datos verificados
+                  Comparativa
                 </span>
                 {post.pubDate && (
                   <time>
