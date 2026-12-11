@@ -22,7 +22,7 @@ const {
 const GA_ID = 'G-TNB5S87DZC';
 // Cloudflare Web Analytics: sin cookies ni almacenamiento local, por eso no pasa por el banner.
 // Token del sitio en Cloudflare > Analytics & Logs > Web Analytics. Vacío = desactivado.
-const CF_BEACON_TOKEN = '';
+const CF_BEACON_TOKEN = 'd0ef60f99b374b2a8e80cba33d1290f5';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image || '/hero-fondo.jpeg', Astro.site).href;
 ---
@@ -98,7 +98,7 @@ const ogImage = new URL(image || '/hero-fondo.jpeg', Astro.site).href;
     {CF_BEACON_TOKEN && (
       <script
         is:inline
-        defer
+        type="module"
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
       ></script>
