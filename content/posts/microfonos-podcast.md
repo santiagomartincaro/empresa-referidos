@@ -58,7 +58,7 @@ La electrónica interna integra un conversor analógico-digital de 16 bits y 48 
 
 ## Shure SM7B: la referencia de estudio y broadcast profesional
 
-El Shure SM7B es el estándar indiscutible en los estudios de radio y podcasting de alto nivel por una razón mecánica: su cápsula dinámica de bobina móvil ofrece un aislamiento acústico insuperable. Su patrón polar cardioide es geométricamente uniforme en todo el espectro, lo que significa que el rechazo a 180 grados fuera de eje elimina de raíz las reflexiones de salas no tratadas, el ruido de aires acondicionados o los rebotes del techo.
+El Shure SM7B es un estándar muy extendido en los estudios de radio y podcasting de alto nivel por una razón mecánica: su cápsula dinámica de bobina móvil ofrece un aislamiento acústico insuperable. Su patrón polar cardioide es geométricamente uniforme en todo el espectro, lo que significa que el rechazo a 180 grados fuera de eje elimina de raíz las reflexiones de salas no tratadas, el ruido de aires acondicionados o los rebotes del techo.
 
 El chasis de aluminio y acero cuenta con blindaje electromagnético avanzado optimizado contra interferencias de banda ancha emitidas por monitores de ordenador y fuentes de alimentación. Internamente monta una suspensión neumática amortiguada que absorbe vibraciones por manipulación física. En la parte posterior incorpora dos selectores analógicos: un filtro paso alto (*bass roll-off*) para corregir el efecto de proximidad excesivo y un realce de presencia en medios-altos (2 a 4 kHz) que aporta inteligibilidad inmediata a voces graves sin recurrir a ecualización digital posterior.
 

@@ -37,7 +37,7 @@ Cada componente ha sido diseñado para ofrecer una curva de aprendizaje mínima 
 - **Accesorios: Incluye trípode de sobremesa metálico, adaptador universal para smartphone y funda**
 
 ### Pros
-- Relación calidad-precio indiscutible: acerca detalles invisibles a simple vista con gran claridad.
+- Muy buena relación calidad-precio: acerca detalles invisibles a simple vista con gran claridad.
 - El adaptador para móvil incluido permite hacer vídeos y fotos espectaculares de aves (digiscoping).
 
 ### Contras
