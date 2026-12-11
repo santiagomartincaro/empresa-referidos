@@ -87,7 +87,7 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 - **Origen: Fabricación nacional de alta durabilidad**
 
 ### Pros
-- Calidad de confección española garantizada con núcleo macizo resistente al hundimiento.
+- Confección española con núcleo macizo resistente al hundimiento.
 - Adaptable a cualquier funda de almohada estándar de cama.
 
 ### Contras

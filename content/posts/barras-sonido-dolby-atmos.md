@@ -87,7 +87,7 @@ A nivel de eficiencia y rendimiento práctico, ofrece un funcionamiento impecabl
 - **Sincronización: Q-Symphony para utilizar los altavoces de la TV simultáneamente**
 
 ### Pros
-- Efecto de audio tridimensional de calidad cinematográfica indiscutible.
+- Efecto de audio tridimensional de calidad cinematográfica.
 - Subwoofer inalámbrico con graves secos y viscerales sin cables cruzando el suelo.
 
 ### Contras
